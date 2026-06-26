@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code — Guia de Boas Práticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D1117;
+  --surface:#161B22;
+  --surface2:#21262D;
+  --border:#30363D;
+  --border2:#484F58;
+  --text:#E6EDF3;
+  --muted:#8B949E;
+  --accent:#F07245;
+  --accent2:#FF8C61;
+  --coral-bg:rgba(240,114,69,.12);
+  --coral-border:rgba(240,114,69,.35);
+  --blue:#58A6FF;
+  --blue-bg:rgba(88,166,255,.1);
+  --blue-border:rgba(88,166,255,.35);
+  --purple:#BC8CFF;
+  --purple-bg:rgba(188,140,255,.1);
+  --purple-border:rgba(188,140,255,.35);
+  --green:#3FB950;
+  --green-bg:rgba(63,185,80,.1);
+  --green-border:rgba(63,185,80,.35);
+  --yellow:#D29922;
+  --yellow-bg:rgba(210,153,34,.1);
+  --yellow-border:rgba(210,153,34,.35);
+  --pink:#FF7B93;
+  --pink-bg:rgba(255,123,147,.1);
+  --pink-border:rgba(255,123,147,.35);
+  --sidebar:240px;
+  --radius:8px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  display:flex;
+}
+
+/* SIDEBAR */
+nav{
+  width:var(--sidebar);
+  min-height:100vh;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  flex-shrink:0;
+  padding:1.5rem 0 2rem;
+}
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 1.25rem 1.5rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:1rem;
+}
+.nav-logo-icon{
+  width:32px;height:32px;
+  background:var(--accent);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:600;color:#fff;
+  font-family:'JetBrains Mono',monospace;
+}
+.nav-logo-text{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.nav-logo-sub{font-size:11px;color:var(--muted)}
+.nav-section{
+  padding:0 1rem;
+  margin-bottom:.25rem;
+}
+.nav-label{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:.75rem .25rem .25rem;
+}
+.nav-link{
+  display:flex;align-items:center;gap:8px;
+  padding:.4rem .5rem;
+  border-radius:6px;
+  font-size:13px;
+  color:var(--muted);
+  text-decoration:none;
+  transition:all .15s;
+}
+.nav-link:hover{background:var(--surface2);color:var(--text)}
+.nav-link.active{background:var(--coral-bg);color:var(--accent)}
+.nav-dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:currentColor;
+  flex-shrink:0;
+}
+
+/* MAIN */
+main{
+  flex:1;
+  min-width:0;
+  max-width:860px;
+  padding:3rem 3rem 6rem;
+}
+
+/* HERO */
+.hero{
+  padding:2rem 0 3rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:3rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--coral-bg);
+  border:1px solid var(--coral-border);
+  border-radius:20px;
+  padding:4px 12px;
+  font-size:12px;
+  color:var(--accent2);
+  font-weight:500;
+  margin-bottom:1.25rem;
+}
+.hero h1{
+  font-size:2.4rem;
+  font-weight:600;
+  line-height:1.2;
+  background:linear-gradient(135deg,var(--text) 40%,var(--accent));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:.75rem;
+}
+.hero p{
+  font-size:1.05rem;
+  color:var(--muted);
+  max-width:560px;
+  line-height:1.7;
+}
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:.5rem;
+  margin-top:1.25rem;
+}
+.pill{
+  font-size:12px;
+  padding:3px 10px;
+  border-radius:20px;
+  font-weight:500;
+}
+.pill-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.pill-purple{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+.pill-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.pill-yellow{background:var(--yellow-bg);color:var(--yellow);border:1px solid var(--yellow-border)}
+.pill-pink{background:var(--pink-bg);color:var(--pink);border:1px solid var(--pink-border)}
+.pill-coral{background:var(--coral-bg);color:var(--accent2);border:1px solid var(--coral-border)}
+
+/* SECTIONS */
+section{margin-bottom:3.5rem}
+.section-header{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:1.25rem;
+  padding-bottom:.75rem;
+  border-bottom:1px solid var(--border);
+}
+.section-icon{
+  width:36px;height:36px;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.section-icon.coral{background:var(--coral-bg);border:1px solid var(--coral-border)}
+.section-icon.blue{background:var(--blue-bg);border:1px solid var(--blue-border)}
+.section-icon.purple{background:var(--purple-bg);border:1px solid var(--purple-border)}
+.section-icon.green{background:var(--green-bg);border:1px solid var(--green-border)}
+.section-icon.yellow{background:var(--yellow-bg);border:1px solid var(--yellow-border)}
+.section-icon.pink{background:var(--pink-bg);border:1px solid var(--pink-border)}
+.section-title{font-size:1.35rem;font-weight:600;color:var(--text)}
+.section-subtitle{font-size:13px;color:var(--muted);margin-top:2px}
+
+p{color:var(--muted);margin-bottom:.75rem}
+p strong{color:var(--text);font-weight:500}
+
+/* CARDS */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.25rem 1.5rem;
+  margin-bottom:1rem;
+}
+.card-title{
+  font-size:14px;font-weight:600;color:var(--text);
+  margin-bottom:.5rem;
+  display:flex;align-items:center;gap:8px;
+}
+.card-desc{font-size:13.5px;color:var(--muted);line-height:1.65}
+.card.bordered-coral{border-left:3px solid var(--accent)}
+.card.bordered-blue{border-left:3px solid var(--blue)}
+.card.bordered-purple{border-left:3px solid var(--purple)}
+.card.bordered-green{border-left:3px solid var(--green)}
+.card.bordered-yellow{border-left:3px solid var(--yellow)}
+.card.bordered-pink{border-left:3px solid var(--pink)}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:720px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  body{flex-direction:column}
+  nav{width:100%;height:auto;min-height:auto;position:relative}
+  main{padding:2rem 1.25rem}
+}
+
+/* CODE BLOCKS */
+.code-block{
+  background:#0B0F14;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  margin:1rem 0;
+  font-family:'JetBrains Mono',monospace;
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.5rem 1rem;
+  background:var(--surface2);
+  border-bottom:1px solid var(--border);
+}
+.code-lang{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.05em}
+.code-copy{
+  font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;
+  padding:2px 8px;border-radius:4px;transition:all .15s;font-family:'JetBrains Mono',monospace;
+}
+.code-copy:hover{background:var(--surface);color:var(--text)}
+.code-body{
+  padding:1rem 1.25rem;
+  font-size:13px;
+  line-height:1.7;
+  overflow-x:auto;
+  color:#A5D6FF;
+}
+.code-body .comment{color:#6A9955}
+.code-body .string{color:#CE9178}
+.code-body .keyword{color:#569CD6}
+.code-body .prop{color:#9CDCFE}
+.code-body .value{color:#B5CEA8}
+.code-body .cmd{color:var(--accent2)}
+.code-body .flag{color:var(--purple)}
+
+/* FOLDER TREE */
+.tree{
+  background:#0B0F14;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem 1.5rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  margin:1rem 0;
+}
+.tree-item{
+  display:flex;align-items:flex-start;gap:0;
+  line-height:1.8;
+  color:var(--muted);
+  cursor:pointer;
+  transition:color .1s;
+}
+.tree-item:hover{color:var(--text)}
+.tree-item.folder{color:#E6EDF3}
+.tree-item.skill{color:var(--purple)}
+.tree-item.hook{color:var(--yellow)}
+.tree-item.mcp{color:var(--blue)}
+.tree-item.config{color:var(--green)}
+.tree-item.important{color:var(--accent2)}
+.tree-desc{
+  font-family:'Inter',sans-serif;
+  font-size:11px;
+  color:var(--muted);
+  margin-left:8px;
+  opacity:.6;
+}
+.tree-expand{
+  width:16px;
+  display:inline-block;
+  transition:transform .2s;
+}
+.tree-children{
+  padding-left:20px;
+  border-left:1px solid var(--border);
+  margin-left:8px;
+}
+
+/* STEPS */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:.75rem;margin:1rem 0}
+.step{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1rem 1.25rem;
+}
+.step::before{
+  counter-increment:step;
+  content:counter(step);
+  width:28px;height:28px;
+  background:var(--coral-bg);
+  border:1px solid var(--coral-border);
+  color:var(--accent);
+  font-size:13px;font-weight:600;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-family:'JetBrains Mono',monospace;
+}
+.step-content{}
+.step-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:.2rem}
+.step-desc{font-size:13px;color:var(--muted)}
+
+/* TIP / WARNING */
+.callout{
+  border-radius:var(--radius);
+  padding:.875rem 1.125rem;
+  margin:1rem 0;
+  font-size:13.5px;
+  border-left:3px solid;
+}
+.callout-tip{background:var(--green-bg);border-color:var(--green);color:#7ee787}
+.callout-tip strong{color:var(--green)}
+.callout-warn{background:var(--yellow-bg);border-color:var(--yellow);color:#e3b341}
+.callout-warn strong{color:var(--yellow)}
+.callout-info{background:var(--blue-bg);border-color:var(--blue);color:#79c0ff}
+.callout-info strong{color:var(--blue)}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:13px}
+th{
+  text-align:left;padding:.6rem 1rem;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);font-weight:500;font-size:12px;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+td{
+  padding:.6rem 1rem;
+  border:1px solid var(--border);
+  color:var(--muted);
+  vertical-align:top;
+  line-height:1.5;
+}
+td code,th code{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  background:var(--surface2);
+  padding:2px 5px;
+  border-radius:4px;
+  color:var(--text);
+}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+code{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  background:var(--surface2);
+  padding:2px 6px;
+  border-radius:4px;
+  color:var(--accent2);
+}
+
+/* FEATURE BADGES */
+.badge{
+  display:inline-flex;align-items:center;
+  font-size:11px;font-weight:500;
+  padding:2px 8px;border-radius:20px;
+  vertical-align:middle;
+}
+.badge-new{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.badge-tip{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.badge-advanced{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+
+h2{font-size:1.05rem;font-weight:600;color:var(--text);margin:1.5rem 0 .5rem}
+h3{font-size:.95rem;font-weight:500;color:var(--text);margin:.75rem 0 .35rem}
+
+/* SCROLL */
+nav::-webkit-scrollbar{width:3px}
+nav::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+pre{white-space:pre}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">CC</div>
+    <div>
+      <div class="nav-logo-text">Claude Code</div>
+      <div class="nav-logo-sub">Guia do Iniciante</div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Início</div>
+    <a href="#intro" class="nav-link active"><span class="nav-dot"></span>O que é</a>
+    <a href="#install" class="nav-link"><span class="nav-dot"></span>Instalação</a>
+    <a href="#estrutura" class="nav-link"><span class="nav-dot"></span>Estrutura de pastas</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Componentes</div>
+    <a href="#claude-md" class="nav-link"><span class="nav-dot"></span>CLAUDE.md</a>
+    <a href="#skills" class="nav-link"><span class="nav-dot"></span>Skills</a>
+    <a href="#hooks" class="nav-link"><span class="nav-dot"></span>Hooks</a>
+    <a href="#plugins" class="nav-link"><span class="nav-dot"></span>Plugins</a>
+    <a href="#mcp" class="nav-link"><span class="nav-dot"></span>MCP Servers</a>
+    <a href="#subagents" class="nav-link"><span class="nav-dot"></span>Subagents</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Referência</div>
+    <a href="#comandos" class="nav-link"><span class="nav-dot"></span>Comandos úteis</a>
+    <a href="#prompting" class="nav-link"><span class="nav-dot"></span>Boas práticas</a>
+    <a href="#antipatterns" class="nav-link"><span class="nav-dot"></span>Anti-padrões</a>
+  </div>
+
+  <div class="nav-section" style="margin-top:1rem">
+    <a href="https://code.claude.com/docs/en/best-practices" target="_blank" class="nav-link" style="color:var(--accent2)">
+      <span class="nav-dot"></span>Docs oficiais ↗
+    </a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">✦ Claude Code — v2.x</div>
+    <h1>Guia de Boas Práticas<br>para Iniciantes</h1>
+    <p>Tudo o que você precisa saber para configurar o Claude Code da forma certa desde o início: arquivos, pastas, automações e integrações.</p>
+    <div class="hero-pills">
+      <span class="pill pill-coral">CLAUDE.md</span>
+      <span class="pill pill-purple">Skills</span>
+      <span class="pill pill-yellow">Hooks</span>
+      <span class="pill pill-blue">MCP Servers</span>
+      <span class="pill pill-green">Plugins</span>
+      <span class="pill pill-pink">Subagents</span>
+    </div>
+  </div>
+
+  <!-- O QUE É -->
+  <section id="intro">
+    <div class="section-header">
+      <div class="section-icon coral">⚡</div>
+      <div>
+        <div class="section-title">O que é o Claude Code?</div>
+        <div class="section-subtitle">Uma ferramenta de linha de comando para desenvolvimento agêntico</div>
+      </div>
+    </div>
+    <p>Claude Code é uma ferramenta CLI (command-line interface) da Anthropic que traz o Claude diretamente para o seu terminal. Ele lê arquivos, executa código, faz buscas e aplica mudanças em projetos reais — tudo por linguagem natural.</p>
+    <p><strong>A diferença fundamental:</strong> diferente de um chat de IA, o Claude Code age no seu código. Ele pode ler o repositório inteiro, corrigir bugs, rodar testes, criar PRs e muito mais.</p>
+    <div class="grid-2">
+      <div class="card bordered-coral">
+        <div class="card-title">💬 Chat de IA (claude.ai)</div>
+        <div class="card-desc">Você cola código, descreve o problema e recebe sugestões. Precisa copiar e aplicar manualmente.</div>
+      </div>
+      <div class="card bordered-green">
+        <div class="card-title">⚡ Claude Code (CLI)</div>
+        <div class="card-desc">O Claude lê os arquivos, entende o contexto completo e aplica mudanças diretamente no repositório.</div>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Dica:</strong> Pense no Claude Code como um engenheiro sênior que você pode chamar a qualquer momento. Quanto mais contexto você der, melhores os resultados.
+    </div>
+  </section>
+
+  <!-- INSTALAÇÃO -->
+  <section id="install">
+    <div class="section-header">
+      <div class="section-icon green">📦</div>
+      <div>
+        <div class="section-title">Instalação</div>
+        <div class="section-subtitle">Node.js 18+ necessário</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-content">
+          <div class="step-title">Instale via npm</div>
+          <div class="step-desc">Instale o Claude Code globalmente na sua máquina.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-content">
+          <div class="step-title">Faça login na sua conta</div>
+          <div class="step-desc">Execute <code>claude</code> no terminal e siga as instruções para autenticar com sua conta Claude.ai (Pro, Max, Team ou Enterprise).</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-content">
+          <div class="step-title">Navegue até seu projeto</div>
+          <div class="step-desc">Entre na pasta do projeto e inicie uma sessão com <code>claude</code>. O Claude analisa o código automaticamente.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-content">
+          <div class="step-title">Rode /init para gerar o CLAUDE.md</div>
+          <div class="step-desc">Use <code>/init</code> para que o Claude analise o projeto e crie um arquivo CLAUDE.md base. É o primeiro passo mais importante.</div>
+        </div>
+      </div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">BASH</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre><span class="comment"># 1. Instalar globalmente</span>
+<span class="cmd">npm</span> install -g @anthropic-ai/claude-code
+
+<span class="comment"># 2. Entrar na pasta do projeto</span>
+<span class="cmd">cd</span> meu-projeto
+
+<span class="comment"># 3. Iniciar o Claude Code</span>
+<span class="cmd">claude</span>
+
+<span class="comment"># 4. Dentro do REPL, gerar o CLAUDE.md</span>
+<span class="cmd">/init</span></pre></div>
+    </div>
+  </section>
+
+  <!-- ESTRUTURA DE PASTAS -->
+  <section id="estrutura">
+    <div class="section-header">
+      <div class="section-icon blue">📁</div>
+      <div>
+        <div class="section-title">Estrutura de Pastas</div>
+        <div class="section-subtitle">A pasta <code>.claude/</code> é o coração da configuração</div>
+      </div>
+    </div>
+    <p>O Claude Code usa uma pasta <code>.claude/</code> no raiz do projeto (e opcionalmente em <code>~/.claude/</code> para configurações globais). Entender cada arquivo é fundamental para extrair o máximo da ferramenta.</p>
+    <div class="tree">
+      <div class="tree-item folder">📁 meu-projeto/</div>
+      <div style="padding-left:20px">
+        <div class="tree-item important">📄 CLAUDE.md <span class="tree-desc">← o arquivo mais importante</span></div>
+        <div class="tree-item folder">📁 .claude/</div>
+        <div style="padding-left:20px;border-left:1px solid var(--border);margin-left:8px">
+          <div class="tree-item config">⚙️ settings.json <span class="tree-desc">permissões, hooks, modelos</span></div>
+          <div class="tree-item mcp">🔌 .mcp.json <span class="tree-desc">servidores MCP configurados</span></div>
+          <div class="tree-item folder">📁 skills/</div>
+          <div style="padding-left:20px;border-left:1px solid var(--border);margin-left:8px">
+            <div class="tree-item skill">📄 code-review/SKILL.md</div>
+            <div class="tree-item skill">📄 pr-helper/SKILL.md</div>
+            <div class="tree-item skill">📄 test-runner/SKILL.md</div>
+          </div>
+          <div class="tree-item folder">📁 agents/</div>
+          <div style="padding-left:20px;border-left:1px solid var(--border);margin-left:8px">
+            <div class="tree-item">📄 retrieval-reviewer.md</div>
+            <div class="tree-item">📄 security-auditor.md</div>
+          </div>
+          <div class="tree-item folder">📁 rules/</div>
+          <div style="padding-left:20px;border-left:1px solid var(--border);margin-left:8px">
+            <div class="tree-item">📄 typescript.md</div>
+            <div class="tree-item">📄 testing.md</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>✓ Dica:</strong> O arquivo <code>CLAUDE.md</code> pode ficar também em subdiretórios para dar contexto local. Por exemplo, <code>src/api/CLAUDE.md</code> define convenções só para aquela camada.
+    </div>
+  </section>
+
+  <!-- CLAUDE.MD -->
+  <section id="claude-md">
+    <div class="section-header">
+      <div class="section-icon coral">📝</div>
+      <div>
+        <div class="section-title">CLAUDE.md — O Arquivo Mais Importante</div>
+        <div class="section-subtitle">Contexto persistente que o Claude lê em toda sessão</div>
+      </div>
+    </div>
+    <p>O <strong>CLAUDE.md</strong> é um arquivo Markdown especial que o Claude lê automaticamente no início de cada conversa. É onde você define as regras, padrões de código, comandos de build e qualquer informação que o Claude precisa saber sobre o projeto.</p>
+
+    <div class="callout callout-warn">
+      <strong>⚠️ Atenção:</strong> As instruções no CLAUDE.md são <em>orientativas</em> (advisory), não garantidas. Para regras que precisam ser aplicadas sem exceção, use <strong>Hooks</strong>.
+    </div>
+
+    <h2>O que colocar no CLAUDE.md</h2>
+    <div class="grid-2">
+      <div class="card bordered-coral">
+        <div class="card-title">✅ Inclua</div>
+        <div class="card-desc">Comandos de build e test • Convenções de código • Padrões de arquitetura • Regras de commit • Stack tecnológico • Variáveis de ambiente (nomes, não valores)</div>
+      </div>
+      <div class="card bordered-blue">
+        <div class="card-title">🚫 Evite</div>
+        <div class="card-desc">Informações óbvias pelo código • Instruções genéricas demais • Arquivos muito longos (prejudica performance) • Senhas ou secrets</div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">CLAUDE.md</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre><span class="comment"># Meu Projeto</span>
+
+<span class="comment">## Stack</span>
+- Next.js 15 (App Router) + TypeScript
+- Prisma + PostgreSQL
+- Tailwind CSS
+
+<span class="comment">## Comandos Essenciais</span>
+- Build: `npm run build`
+- Testes: `npm test`
+- Dev: `npm run dev` (porta 3000)
+- Lint: `npm run lint`
+
+<span class="comment">## Padrões de Código</span>
+- Usar Controller-Service Pattern
+- Nunca colocar lógica de negócio em rotas
+- Validar inputs com Zod
+- Respostas da API sempre em JSON com status HTTP correto
+
+<span class="comment">## Estrutura de Pastas</span>
+- `/app` — páginas Next.js
+- `/lib` — lógica de negócio
+- `/prisma` — schema e migrations</pre></div>
+    </div>
+
+    <div class="callout callout-tip">
+      <strong>✓ Dica:</strong> Use <code>/init</code> para gerar um CLAUDE.md inicial automaticamente. O Claude analisa seu projeto e detecta o stack, frameworks e padrões de build.
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <div class="section-icon purple">🧠</div>
+      <div>
+        <div class="section-title">Skills — Expertise sob Demanda</div>
+        <div class="section-subtitle">Conhecimento especializado que carrega apenas quando necessário</div>
+      </div>
+    </div>
+    <p>Skills são arquivos <code>SKILL.md</code> dentro de <code>.claude/skills/</code> que ensinam o Claude fluxos de trabalho específicos. Ao contrário do CLAUDE.md (que sempre carrega), as skills são ativadas <em>quando o contexto da tarefa exige</em>.</p>
+
+    <h2>Por que usar Skills?</h2>
+    <div class="grid-3">
+      <div class="card bordered-purple">
+        <div class="card-title">💡 Progressivo</div>
+        <div class="card-desc">Carrega só o que a tarefa atual precisa, evitando poluição de contexto.</div>
+      </div>
+      <div class="card bordered-purple">
+        <div class="card-title">♻️ Reutilizável</div>
+        <div class="card-desc">Escreva uma vez, use em vários projetos. Compartilhe com o time via plugins.</div>
+      </div>
+      <div class="card bordered-purple">
+        <div class="card-title">🎯 Especializado</div>
+        <div class="card-desc">Code review, segurança, deploy — cada skill tem seu foco.</div>
+      </div>
+    </div>
+
+    <h2>Criando uma Skill</h2>
+    <p>Cada skill é uma pasta dentro de <code>.claude/skills/</code> com um arquivo <code>SKILL.md</code>:</p>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">.claude/skills/code-review/SKILL.md</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre><span class="comment">---
+name: code-review
+description: Análise completa de código antes de abrir PR
+triggers:
+  - "revisar código"
+  - "code review"
+  - "abrir PR"
+---</span>
+
+<span class="keyword"># Skill: Code Review</span>
+
+Ao revisar código, siga estes passos:
+
+1. **Segurança**: verificar inputs sem validação, SQL injection, XSS
+2. **Performance**: N+1 queries, loops desnecessários, memória
+3. **Testes**: cobertura das mudanças, casos de borda
+4. **Padrões**: consistência com o restante do projeto
+
+<span class="comment">## Checklist de Saída</span>
+- [ ] Sem variáveis não utilizadas
+- [ ] Sem console.log em produção
+- [ ] Tipos TypeScript corretos
+- [ ] Documentação atualizada</pre></div>
+    </div>
+
+    <div class="callout callout-info">
+      <strong>Dica:</strong> Peça para o Claude criar skills por você: <em>"Crie uma skill que executa eslint após cada edição de arquivo"</em>.
+    </div>
+
+    <h2>Iniciando skills via plugin</h2>
+    <p>Você também pode criar skills do diretório de usuário com o comando:</p>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">BASH</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre><span class="comment"># Criar uma nova skill no diretório pessoal</span>
+<span class="cmd">claude</span> plugin init minha-skill
+
+<span class="comment"># Isso cria ~/.claude/skills/minha-skill/ com um SKILL.md base</span></pre></div>
+    </div>
+  </section>
+
+  <!-- HOOKS -->
+  <section id="hooks">
+    <div class="section-header">
+      <div class="section-icon yellow">🪝</div>
+      <div>
+        <div class="section-title">Hooks — Automações Determinísticas</div>
+        <div class="section-subtitle">Scripts que executam em momentos específicos do fluxo do Claude</div>
+      </div>
+    </div>
+    <p>Hooks são scripts que rodam automaticamente em pontos específicos do ciclo de vida do Claude. Diferente do CLAUDE.md (que é orientação), hooks são <strong>determinísticos e garantidos</strong>. São ideais para regras que não podem ser esquecidas.</p>
+
+    <h2>Tipos de Hooks</h2>
+    <table>
+      <thead>
+        <tr><th>Tipo</th><th>Quando executa</th><th>Uso típico</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>PreToolUse</code></td><td>Antes de usar qualquer ferramenta</td><td>Bloquear ações perigosas, checar permissões</td></tr>
+        <tr><td><code>PostToolUse</code></td><td>Após usar uma ferramenta</td><td>Formatar código, rodar lint automaticamente</td></tr>
+        <tr><td><code>Start</code></td><td>Início de cada sessão</td><td>Carregar contexto dinâmico, variáveis</td></tr>
+        <tr><td><code>Stop</code></td><td>Fim de cada sessão</td><td>Sugerir atualizações no CLAUDE.md, relatórios</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Configurando Hooks no settings.json</h2>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">.claude/settings.json</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre>{
+  <span class="prop">"hooks"</span>: {
+    <span class="prop">"PostToolUse"</span>: [
+      {
+        <span class="prop">"matcher"</span>: <span class="string">"Edit"</span>,
+        <span class="prop">"hooks"</span>: [
+          {
+            <span class="prop">"type"</span>: <span class="string">"command"</span>,
+            <span class="prop">"command"</span>: <span class="string">"npm run lint --fix"</span>
+          }
+        ]
+      }
+    ],
+    <span class="prop">"PreToolUse"</span>: [
+      {
+        <span class="prop">"matcher"</span>: <span class="string">"Bash"</span>,
+        <span class="prop">"hooks"</span>: [
+          {
+            <span class="prop">"type"</span>: <span class="string">"command"</span>,
+            <span class="prop">"command"</span>: <span class="string">"./scripts/security-check.sh"</span>
+          }
+        ]
+      }
+    ]
+  }
+}</pre></div>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>⚠️ Atenção:</strong> Hooks de formatação automática podem consumir muitos tokens de contexto. Se notar lentidão, considere rodar formatação manualmente entre sessões.
+    </div>
+
+    <div class="callout callout-tip">
+      <strong>✓ Dica:</strong> Use <code>/hooks</code> dentro do REPL para visualizar e gerenciar os hooks configurados. Peça para o Claude escrever hooks: <em>"Escreva um hook que bloqueia escrita na pasta migrations"</em>.
+    </div>
+  </section>
+
+  <!-- PLUGINS -->
+  <section id="plugins">
+    <div class="section-header">
+      <div class="section-icon green">🔧</div>
+      <div>
+        <div class="section-title">Plugins — Tudo em Um Pacote</div>
+        <div class="section-subtitle">Bundles que empacotam skills, hooks, agents e MCPs juntos</div>
+      </div>
+    </div>
+    <p>Plugins são a forma de distribuir e reutilizar configurações do Claude Code. Eles empacotam skills, hooks, subagents e servidores MCP em uma unidade instalável — ótimos para compartilhar com o time ou a comunidade.</p>
+
+    <div class="grid-2">
+      <div class="card bordered-green">
+        <div class="card-title">🏗️ Estrutura de um Plugin</div>
+        <div class="card-desc">
+          <code>.claude-plugin/plugin.json</code> — manifesto<br>
+          <code>skills/</code> — skills incluídas<br>
+          <code>agents/</code> — agentes customizados<br>
+          <code>hooks/hooks.json</code> — hooks automáticos<br>
+          <code>.mcp.json</code> — servidores MCP<br>
+          <code>settings.json</code> — configurações padrão
+        </div>
+      </div>
+      <div class="card bordered-green">
+        <div class="card-title">🎯 Quando usar Plugins</div>
+        <div class="card-desc">
+          Para distribuir boas práticas entre o time • Quando um conjunto de features sempre aparece junto • Para publicar no marketplace da comunidade • Ao onboar novos devs no projeto
+        </div>
+      </div>
+    </div>
+
+    <h2>Gerenciando Plugins</h2>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">BASH (dentro do REPL)</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre><span class="comment"># Navegar no marketplace de plugins</span>
+<span class="cmd">/plugin</span>
+
+<span class="comment"># Criar um plugin para desenvolvimento pessoal</span>
+<span class="cmd">claude</span> plugin init meu-plugin
+
+<span class="comment"># Usar um plugin passando o diretório</span>
+<span class="cmd">claude</span> <span class="flag">--plugin-dir</span> ./meu-plugin</pre></div>
+    </div>
+
+    <div class="callout callout-info">
+      <strong>ℹ️ Para times:</strong> Quando um novo desenvolvedor instala o plugin do time no primeiro dia, ele já tem o mesmo contexto e capacidades de quem está no projeto há meses.
+    </div>
+  </section>
+
+  <!-- MCP -->
+  <section id="mcp">
+    <div class="section-header">
+      <div class="section-icon blue">🔌</div>
+      <div>
+        <div class="section-title">MCP Servers — Ferramentas Externas</div>
+        <div class="section-subtitle">Model Context Protocol: conecte o Claude a qualquer serviço</div>
+      </div>
+    </div>
+    <p>MCP (Model Context Protocol) é um padrão aberto que permite ao Claude se conectar a ferramentas externas: bancos de dados, APIs, Figma, Notion, Jira, e muito mais. É como dar superpoderes de integração ao Claude Code.</p>
+
+    <h2>O que você pode fazer com MCP</h2>
+    <div class="grid-2">
+      <div class="card bordered-blue">
+        <div class="card-title">📊 Banco de Dados</div>
+        <div class="card-desc">Consultar dados reais durante o desenvolvimento, sem precisar sair do terminal.</div>
+      </div>
+      <div class="card bordered-blue">
+        <div class="card-title">🎨 Design (Figma)</div>
+        <div class="card-desc">Implementar componentes diretamente dos mockups do Figma.</div>
+      </div>
+      <div class="card bordered-blue">
+        <div class="card-title">🐛 Issue Trackers</div>
+        <div class="card-desc">Implementar features diretamente de tickets do Jira, Linear ou GitHub Issues.</div>
+      </div>
+      <div class="card bordered-blue">
+        <div class="card-title">📈 Monitoramento</div>
+        <div class="card-desc">Analisar logs e métricas do Datadog, Sentry, etc. durante debugging.</div>
+      </div>
+    </div>
+
+    <h2>Adicionando um servidor MCP</h2>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">BASH</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre><span class="comment"># Adicionar MCP interativamente</span>
+<span class="cmd">claude</span> mcp add
+
+<span class="comment"># Exemplo de configuração manual no .mcp.json</span></pre></div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">.claude/.mcp.json</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre>{
+  <span class="prop">"mcpServers"</span>: {
+    <span class="prop">"github"</span>: {
+      <span class="prop">"command"</span>: <span class="string">"npx"</span>,
+      <span class="prop">"args"</span>: [<span class="string">"-y"</span>, <span class="string">"@modelcontextprotocol/server-github"</span>],
+      <span class="prop">"env"</span>: {
+        <span class="prop">"GITHUB_PERSONAL_ACCESS_TOKEN"</span>: <span class="string">"${GITHUB_TOKEN}"</span>
+      }
+    },
+    <span class="prop">"postgres"</span>: {
+      <span class="prop">"command"</span>: <span class="string">"npx"</span>,
+      <span class="prop">"args"</span>: [<span class="string">"-y"</span>, <span class="string">"@modelcontextprotocol/server-postgres"</span>,
+               <span class="string">"${DATABASE_URL}"</span>]
+    }
+  }
+}</pre></div>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>⚠️ Atenção:</strong> Se você usar mais de ~20k tokens em MCPs, está limitando o espaço disponível para o trabalho real. Use MCPs com critério e desabilite os que não precisa na sessão atual.
+    </div>
+  </section>
+
+  <!-- SUBAGENTS -->
+  <section id="subagents">
+    <div class="section-header">
+      <div class="section-icon pink">🤖</div>
+      <div>
+        <div class="section-title">Subagents — IA Delegando para IA</div>
+        <div class="section-subtitle">O Claude pode spawnar instâncias paralelas de si mesmo</div>
+      </div>
+    </div>
+    <p>Subagents permitem que o Claude principal delegue subtarefas para outras instâncias do Claude. Isso é poderoso para tarefas paralelas, revisões especializadas ou fluxos de trabalho complexos.</p>
+
+    <div class="grid-2">
+      <div class="card bordered-pink">
+        <div class="card-title">🔍 Exemplo de uso</div>
+        <div class="card-desc">Um subagent especializado em segurança pode revisar o código enquanto outro gera testes, em paralelo.</div>
+      </div>
+      <div class="card bordered-pink">
+        <div class="card-title">📁 Onde ficam</div>
+        <div class="card-desc">Defina agentes em <code>.claude/agents/</code> com arquivos <code>.md</code> que descrevem o papel e capacidades de cada agente.</div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">.claude/agents/security-auditor.md</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre><span class="comment">---
+name: security-auditor
+description: Audita código para vulnerabilidades de segurança
+---</span>
+
+Você é um auditor de segurança especializado. Ao revisar código:
+
+1. Identifique injection vulnerabilities (SQL, NoSQL, Command)
+2. Cheque autenticação e autorização inadequadas
+3. Detecte exposição de dados sensíveis
+4. Avalie CORS e headers de segurança
+5. Verifique dependências com CVEs conhecidos
+
+Retorne um relatório estruturado com severidade (Critical/High/Medium/Low).</pre></div>
+    </div>
+
+    <div class="callout callout-tip">
+      <strong>✓ Melhor prática:</strong> Ao invés de criar muitos agentes separados com contexto fragmentado, prefira usar <code>Task(...)</code> no CLAUDE.md para que o agente principal spawne clones de si mesmo — evita gatekeeping de contexto.
+    </div>
+  </section>
+
+  <!-- COMANDOS -->
+  <section id="comandos">
+    <div class="section-header">
+      <div class="section-icon coral">⌨️</div>
+      <div>
+        <div class="section-title">Comandos Úteis</div>
+        <div class="section-subtitle">Referência rápida para o dia a dia</div>
+      </div>
+    </div>
+
+    <h2>Comandos do REPL (dentro do Claude Code)</h2>
+    <table>
+      <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+      <tbody>
+        <tr><td><code>/init</code></td><td>Gera um CLAUDE.md base analisando o projeto atual</td></tr>
+        <tr><td><code>/hooks</code></td><td>Visualiza e gerencia os hooks configurados</td></tr>
+        <tr><td><code>/plugin</code></td><td>Abre o marketplace de plugins da comunidade</td></tr>
+        <tr><td><code>/model</code></td><td>Seleciona o modelo (Opus para planejamento, Sonnet para código)</td></tr>
+        <tr><td><code>/compact</code></td><td>Comprime o histórico da conversa para liberar contexto</td></tr>
+        <tr><td><code>/context</code></td><td>Mostra o uso atual do contexto (tokens)</td></tr>
+        <tr><td><code>/usage</code></td><td>Verifica os limites do seu plano</td></tr>
+        <tr><td><code>/exit</code></td><td>Encerra a sessão atual</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Comandos de Terminal</h2>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">BASH</span><button class="code-copy" onclick="copyCode(this)">copiar</button></div>
+      <div class="code-body"><pre><span class="comment"># Modo interativo (REPL)</span>
+<span class="cmd">claude</span>
+
+<span class="comment"># Modo direto (uma pergunta e sai)</span>
+<span class="cmd">claude</span> <span class="flag">-p</span> <span class="string">"liste todos os TODOs do projeto"</span>
+
+<span class="comment"># Processar input via pipe</span>
+<span class="cmd">cat</span> error.log | <span class="cmd">claude</span> <span class="flag">-p</span> <span class="string">"analise este erro"</span>
+
+<span class="comment"># Adicionar servidor MCP</span>
+<span class="cmd">claude</span> mcp add
+
+<span class="comment"># Criar plugin</span>
+<span class="cmd">claude</span> plugin init meu-plugin
+
+<span class="comment"># Modo seguro (sem mudanças automáticas)</span>
+<span class="cmd">claude</span> <span class="flag">--safe-mode</span></pre></div>
+    </div>
+  </section>
+
+  <!-- BOAS PRÁTICAS DE PROMPTING -->
+  <section id="prompting">
+    <div class="section-header">
+      <div class="section-icon green">💬</div>
+      <div>
+        <div class="section-title">Boas Práticas de Prompting</div>
+        <div class="section-subtitle">Como se comunicar bem com o Claude Code</div>
+      </div>
+    </div>
+    <p>A qualidade das suas instruções impacta diretamente a qualidade do resultado. Trate o Claude como você trataria um engenheiro sênior: seja específico, forneça contexto e desafie quando necessário.</p>
+
+    <div class="grid-2">
+      <div class="card bordered-green">
+        <div class="card-title">✅ Boas instruções</div>
+        <div class="card-desc">
+          • "Corrija o bug de timezone no parseDate() em src/utils/dates.ts"<br>
+          • "Implemente paginação na listagem de usuários seguindo o padrão do endpoint /products"<br>
+          • "Prove que isso funciona" (o Claude vai rodar os testes)
+        </div>
+      </div>
+      <div class="card bordered-coral">
+        <div class="card-title">🚫 Evite</div>
+        <div class="card-desc">
+          • "Melhore o código" (vago demais)<br>
+          • "Crie um app completo de e-commerce" (grande demais para uma sessão)<br>
+          • Instruções que contradizem o CLAUDE.md
+        </div>
+      </div>
+    </div>
+
+    <h2>Táticas eficazes</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-content">
+          <div class="step-title">Explore antes de implementar</div>
+          <div class="step-desc">Peça ao Claude para explicar o código antes de modificar: <em>"O que a função handleAuth() faz? Que edge cases ela cobre?"</em></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-content">
+          <div class="step-title">Desafie o Claude</div>
+          <div class="step-desc">Use prompts como: <em>"Prove que isso funciona"</em> ou <em>"Me convença de que essa implementação está correta antes de fazer o PR"</em>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-content">
+          <div class="step-title">Deixe o Claude buscar contexto</div>
+          <div class="step-desc">Ao invés de colar arquivos, diga: <em>"Leia o arquivo de rotas e implemente o endpoint de acordo com os padrões existentes"</em>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-content">
+          <div class="step-title">PRs pequenos e focados</div>
+          <div class="step-desc">Prefira uma feature por PR. Faça commits frequentes. Isso facilita revisão, revert e uso do git bisect.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTI-PADRÕES -->
+  <section id="antipatterns">
+    <div class="section-header">
+      <div class="section-icon coral">⛔</div>
+      <div>
+        <div class="section-title">Anti-Padrões Comuns</div>
+        <div class="section-subtitle">Erros frequentes que prejudicam a produtividade</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card bordered-coral">
+        <div class="card-title">❌ CLAUDE.md gigante</div>
+        <div class="card-desc">Arquivos muito longos consomem contexto e degradam a performance. Mantenha focado no que é amplo e use skills para conhecimento especializado.</div>
+      </div>
+      <div class="card bordered-coral">
+        <div class="card-title">❌ MCPs em excesso</div>
+        <div class="card-desc">Muitos MCP servers competem pelo contexto disponível. Ative apenas os necessários para a tarefa atual.</div>
+      </div>
+      <div class="card bordered-coral">
+        <div class="card-title">❌ Slash commands demais</div>
+        <div class="card-desc">Uma lista enorme de comandos customizados é um anti-padrão. O ponto do Claude Code é usar linguagem natural, não memorizar comandos.</div>
+      </div>
+      <div class="card bordered-coral">
+        <div class="card-title">❌ Sessões muito longas</div>
+        <div class="card-desc">Quando o contexto enche, use <code>/compact</code> ou inicie uma nova sessão. Contexto limpo = respostas mais precisas.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-tip">
+      <strong>✓ Regra geral:</strong> Simplifique. Menos configuração bem feita bate muito mais do que configuração complexa e fragmentada. Revise sua configuração a cada 3–6 meses, especialmente após atualizações de modelo.
+    </div>
+
+    <div style="margin-top:2rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;text-align:center">
+      <div style="font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:.5rem">📚 Continue aprendendo</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:1rem">Documentação oficial, atualizada com todas as novidades</div>
+      <a href="https://code.claude.com/docs/en/best-practices" target="_blank" style="
+        display:inline-flex;align-items:center;gap:8px;
+        background:var(--accent);color:#fff;
+        text-decoration:none;font-size:14px;font-weight:500;
+        padding:.6rem 1.25rem;border-radius:8px;
+        transition:opacity .15s;
+      " onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+        Acessar docs oficiais ↗
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function copyCode(btn) {
+  const code = btn.closest('.code-block').querySelector('pre').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ copiado';
+    setTimeout(() => btn.textContent = 'copiar', 1800);
+  });
+}
+
+const links = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section, .hero');
+
+function setActive() {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id || 'intro';
+  });
+  links.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', setActive, { passive: true });
+setActive();
+</script>
+</body>
+</html>
